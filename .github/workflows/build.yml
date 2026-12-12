@@ -96,10 +96,11 @@ jobs:
           # The patch is generated against iLoader X main as of Dec 12, 2026.
           git apply kit/ug-rebrand.patch
           git diff --stat | tail -3
-          python3 -m pip install --quiet pillow
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --quiet --upgrade pip pillow
           curl -sL -o DejaVuSans-Bold.ttf \
             "https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf"
-          python3 kit/generate_ug_icons.py --root . --font DejaVuSans-Bold.ttf
+          .venv/bin/python kit/generate_ug_icons.py --root . --font DejaVuSans-Bold.ttf
           echo "Rebrand applied: UG Loader $(awk -F'"' '/MARKETING_VERSION:/{print $2; exit}' project.yml)"
 
       - name: Select Xcode (the newest SDK on the runner)
