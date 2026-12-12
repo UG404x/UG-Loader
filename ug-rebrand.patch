@@ -4631,12 +4631,10 @@ index f771410..962c89e 100644
      }
  }
 diff --git a/project.yml b/project.yml
-index ab15594..845d7c0 100644
+index ab15594..25705f9 100644
 --- a/project.yml
 +++ b/project.yml
-@@ -1,8 +1,8 @@
--name: iLoaderX
-+name: UGLoader
+@@ -2,7 +2,7 @@ name: iLoaderX
  options:
    # Brand reverse-DNS prefix. NOTE: this is a chosen handle only — it is NOT
    # tied to an Apple Developer account (DEVELOPMENT_TEAM stays empty below).
